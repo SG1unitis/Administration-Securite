@@ -1,0 +1,11 @@
+<group name="windows,sysmon,custom_rules,">
+
+  <rule id="100002" level="3">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\whoami\.exe$</field>
+    <description>Exécution de whoami (information, à corréler)</description>
+    <mitre>
+      <id>T1033</id>
+    </mitre>
+  </rule>
+</group>

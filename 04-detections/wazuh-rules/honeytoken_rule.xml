@@ -1,0 +1,12 @@
+<group name="windows,custom_rules,">
+  <rule id="100009" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^(4624|4625|4771|4776)$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)^svc_backup$</field>
+    <description>Authentification sur le compte leurre svc_backup</description>
+    <mitre>
+      <id>T1078</id>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+</group>
